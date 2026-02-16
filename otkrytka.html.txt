@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Открытка</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #1b1b1b;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Press Start 2P", monospace;
+        color: #ffffff;
+        text-align: center;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .text {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        font-family: "Press Start 2P", monospace;
+        font-size: 12px;
+        padding: 12px 20px;
+        background: #3a3a3a;
+        color: white;
+        border: 3px solid white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #555;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .sad {
+        font-size: 24px;
+        animation: fade 2s ease-in-out;
+    }
+
+    @keyframes fade {
+        0% { opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
+    .flower {
+        font-size: 32px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div id="text" class="text">Ты Матвей?</div>
+    <button id="button">Да</button>
+
+    <div id="sad" class="sad hidden">
+        :( &nbsp; :( &nbsp; :(
+    </div>
+
+    <div id="final" class="hidden">
+        <div class="text">Выздоравливай быстрее</div>
+        <div class="flower">🌸</div>
+    </div>
+</div>
+
+<script>
+let step = 0;
+
+const text = document.getElementById("text");
+const button = document.getElementById("button");
+const sad = document.getElementById("sad");
+const final = document.getElementById("final");
+
+button.addEventListener("click", () => {
+    if (step === 0) {
+        text.innerText = "Ты болеешь? :(";
+        step++;
+    } else if (step === 1) {
+        text.classList.add("hidden");
+        button.classList.add("hidden");
+        sad.classList.remove("hidden");
+
+        setTimeout(() => {
+            sad.classList.add("hidden");
+            final.classList.remove("hidden");
+        }, 2000);
+    }
+});
+</script>
+
+</body>
+</html>
